@@ -8,6 +8,7 @@ let pdf = null;
 let renderTask = null;
 let renderVersion = 0;
 let selection = 0;
+let revision = 0;
 let saveQueue = Promise.resolve();
 let notesTimer;
 
@@ -43,11 +44,13 @@ function save() {
   clearTimeout(notesTimer);
   current.notes = $('notes').value;
   const { id, page, row, line, notes } = current;
+  const savedRevision = ++revision;
+  status('Saving progress…');
   drawLibrary();
   saveQueue = saveQueue.catch(() => {}).then(() => request(`/api/patterns/${id}`, {
     method: 'PATCH', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ page, row, line, notes })
-  })).then(() => status('Progress saved.')).catch(error => { showError(error); throw error; });
+  })).then(() => { if (savedRevision === revision) status('Progress saved.'); }).catch(error => { showError(error); throw error; });
   // Keep the rejection handled even when no later save is queued.
   saveQueue.catch(() => {});
 }
@@ -60,6 +63,9 @@ function updateControls() {
   $('prev').disabled = current.page <= 1;
   $('next').disabled = current.page >= pdf.numPages;
   $('row-down').disabled = current.row === 0;
+  $('row-up').disabled = false;
+  $('line').disabled = false;
+  $('page-wrap').style.pointerEvents = '';
 }
 
 async function render() {
@@ -94,6 +100,10 @@ async function openPattern(item) {
   const token = ++selection;
   current = item;
   pdf = null;
+  for (const id of ['prev', 'next', 'row-down', 'row-up', 'line']) $(id).disabled = true;
+  $('page-wrap').style.pointerEvents = 'none';
+  $('canvas').width = 0;
+  $('canvas').height = 0;
   $('empty').hidden = true;
   $('reader').hidden = false;
   $('title').textContent = item.name;
@@ -131,7 +141,7 @@ $('next').onclick = () => { if (pdf && current.page < pdf.numPages) { current.pa
 $('row-down').onclick = () => { if (current.row > 0) { current.row--; updateControls(); save(); } };
 $('row-up').onclick = () => { current.row++; updateControls(); save(); };
 $('line').oninput = event => { current.line = Number(event.target.value); updateControls(); save(); };
-$('notes').oninput = () => { clearTimeout(notesTimer); notesTimer = setTimeout(save, 400); };
+$('notes').oninput = () => { revision++; status('Saving progress…'); clearTimeout(notesTimer); notesTimer = setTimeout(save, 400); };
 $('marker').addEventListener('pointerdown', event => {
   event.preventDefault();
   $('marker').setPointerCapture(event.pointerId);
@@ -140,6 +150,8 @@ $('marker').addEventListener('pointermove', event => {
   if (!$('marker').hasPointerCapture(event.pointerId)) return;
   const rect = $('page-wrap').getBoundingClientRect();
   current.line = Math.max(0, Math.min(100, (event.clientY - rect.top) / rect.height * 100));
+  revision++;
+  status('Saving progress…');
   updateControls();
 });
 $('marker').addEventListener('pointerup', save);
