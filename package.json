@@ -1,0 +1,16 @@
+{
+  "name": "shade-knitter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pdfjs-dist": "4.8.69"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

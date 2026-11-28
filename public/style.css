@@ -1,0 +1,55 @@
+:root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; color: #302b32; background: #f6f3ef; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem clamp(1rem, 4vw, 3rem); background: #fff; border-bottom: 1px solid #e8e0de; }
+h1, h2, p { margin: 0; }
+h1 { font-family: Georgia, serif; font-size: 1.9rem; }
+h2 { font-family: Georgia, serif; font-size: 1.35rem; }
+p { line-height: 1.5; }
+.eyebrow { color: #a76d7f; font-size: .68rem; font-weight: 800; letter-spacing: .14em; margin-bottom: .35rem; }
+main { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); min-height: calc(100vh - 100px); }
+.library { padding: 1.6rem; background: #fff; border-right: 1px solid #e8e0de; }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.section-title span, .hint, .pattern span { color: #786e77; font-size: .8rem; }
+.library > p { margin-top: .75rem; color: #786e77; font-size: .9rem; }
+button, .button { font: inherit; cursor: pointer; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1rem; border: 0; border-radius: 9px; background: #9c5e74; color: white; text-decoration: none; font-weight: 700; }
+.button.secondary { background: #f5e9ec; color: #794557; white-space: nowrap; }
+.upload { width: 100%; margin-top: 1.2rem; }
+.pattern-list { display: grid; gap: .5rem; margin-top: 1.4rem; }
+.pattern { display: grid; text-align: left; gap: .3rem; padding: .85rem; border: 1px solid #e9e1e2; border-radius: 9px; background: white; overflow-wrap: anywhere; }
+.pattern.selected { border-color: #b7788d; background: #fcf3f5; }
+.workspace { padding: clamp(1rem, 4vw, 3rem); min-width: 0; }
+.empty { display: grid; justify-items: center; align-content: center; text-align: center; gap: .8rem; min-height: 55vh; color: #786e77; }
+.empty h2 { color: #302b32; }
+.empty-icon { font-size: 3rem; color: #b7788d; }
+.reader-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.3rem; }
+.reader-heading h2 { overflow-wrap: anywhere; }
+.text-button { border: 0; background: none; color: #8d5367; min-height: 44px; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.control-group { display: flex; align-items: center; gap: .6rem; padding: .4rem .6rem; background: white; border: 1px solid #e8e0de; border-radius: 10px; }
+.control-group span { color: #786e77; font-size: .85rem; }
+.control-group strong { min-width: 3rem; text-align: center; }
+.control-group button { width: 44px; height: 44px; border: 0; border-radius: 8px; background: #f5e9ec; color: #794557; font-size: 1.2rem; }
+button:disabled { opacity: .4; cursor: default; }
+.line-control { display: flex; align-items: center; gap: 1rem; margin: .8rem 0; font-size: .85rem; }
+input[type=range] { width: min(300px, 65%); accent-color: #b25677; min-height: 44px; }
+.page-wrap { position: relative; width: min(100%, 1000px); margin: 0 auto; background: white; box-shadow: 0 3px 18px #3d24301a; }
+canvas { display: block; max-width: 100%; }
+.marker { position: absolute; left: 0; width: 100%; height: 36px; transform: translateY(-50%); touch-action: none; cursor: ns-resize; display: flex; align-items: center; }
+.marker::before { content: ''; width: 100%; height: 3px; background: #d34e7d; box-shadow: 0 0 2px white; }
+.marker span { position: absolute; right: 0; padding: .3rem .6rem; border-radius: 6px; background: #d34e7d; color: white; }
+.notes { display: grid; gap: .5rem; margin: 1.5rem auto; max-width: 1000px; font-weight: 700; }
+textarea { min-height: 100px; resize: vertical; border: 1px solid #d8cbce; border-radius: 8px; padding: .8rem; font: inherit; font-weight: 400; }
+#status { position: fixed; bottom: .75rem; right: .75rem; max-width: 80vw; padding: .5rem .75rem; background: #302b32; color: white; border-radius: 8px; font-size: .85rem; }
+#status:empty { display: none; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  header { padding: 1rem; }
+  h1 { font-size: 1.5rem; }
+  main { display: block; }
+  .library { border-right: 0; border-bottom: 1px solid #e8e0de; padding: 1rem; }
+  .pattern-list { display: flex; overflow-x: auto; margin-top: .8rem; }
+  .pattern { min-width: 150px; }
+  .workspace { padding: 1rem; }
+}

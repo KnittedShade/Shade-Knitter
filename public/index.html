@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ef">
+  <title>Shade Knitter</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">YOUR KNITTING COMPANION</p><h1>Shade Knitter</h1></div>
+    <a class="button secondary" href="https://www.ravelry.com/" target="_blank" rel="noopener noreferrer">Open Ravelry ↗</a>
+  </header>
+  <main>
+    <aside class="library">
+      <div class="section-title"><h2>Pattern library</h2><span id="count"></span></div>
+      <p>Keep your own designs and downloaded patterns together.</p>
+      <label class="button upload">＋ Import PDF<input id="upload" type="file" accept="application/pdf,.pdf" hidden></label>
+      <p class="hint">Download a pattern in Ravelry, then import the PDF from Files.</p>
+      <div id="library-list" class="pattern-list"></div>
+    </aside>
+    <section class="workspace">
+      <div id="empty" class="empty">
+        <div class="empty-icon">✳</div>
+        <h2>Ready when you are</h2>
+        <p>Import a PDF pattern and pick up right where you left off.</p>
+      </div>
+      <div id="reader" hidden>
+        <div class="reader-heading">
+          <div><p class="eyebrow">CURRENT PATTERN</p><h2 id="title"></h2></div>
+          <button id="delete" class="text-button">Remove pattern</button>
+        </div>
+        <div class="controls">
+          <div class="control-group"><span>Page</span><button id="prev" aria-label="Previous page">−</button><strong id="page"></strong><button id="next" aria-label="Next page">＋</button></div>
+          <div class="control-group"><span>Row</span><button id="row-down" aria-label="Decrease row">−</button><strong id="row"></strong><button id="row-up" aria-label="Increase row">＋</button></div>
+        </div>
+        <p class="hint">Drag the pink line, or use the slider, to mark your place on this page.</p>
+        <label class="line-control">Place marker <input id="line" type="range" min="0" max="100" step="0.5"></label>
+        <div id="page-wrap" class="page-wrap">
+          <canvas id="canvas"></canvas>
+          <div id="marker" class="marker" aria-hidden="true"><span>⋮⋮</span></div>
+        </div>
+        <label class="notes">Project notes<textarea id="notes" maxlength="10000" placeholder="Needle size, yarn, modifications…"></textarea></label>
+      </div>
+    </section>
+  </main>
+  <div id="status" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
